@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vectorly — search, customize and download open-source SVG icons.">
+<title>Vectorly — Open SVG Library</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--soft:#f6f7f8;--ink:#17191c;--muted:#737980;--line:#e7e9ec;--accent:#ef5b35;--accentSoft:#fff0eb;--shadow:0 16px 50px #15191f12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body.dark{--bg:#111315;--panel:#191c1f;--soft:#202428;--ink:#f4f5f6;--muted:#a0a6ad;--line:#30363b;--accent:#ff7958;--accentSoft:#38241e;--shadow:0 16px 50px #0005}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1260px;margin:auto;padding:0 26px}
+header{height:70px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;gap:28px}.brand{font-weight:850;font-size:22px;letter-spacing:-1px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}.mark{background:var(--accent);color:white;border-radius:9px;width:30px;height:30px;display:grid;place-items:center}.navlinks{display:flex;gap:22px}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.right{margin-left:auto;display:flex;gap:9px}
+.btn,.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 13px}.iconbtn{width:40px;height:40px}.hero{text-align:center;padding:58px 0 34px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);padding:6px 11px;border-radius:30px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:#26a269;border-radius:50%}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-2.8px;margin:20px 0 14px}.accent{color:var(--accent)}.hero p{color:var(--muted);font-size:16px;max-width:650px;margin:0 auto 26px}
+.search{max-width:720px;margin:auto;display:flex;gap:10px;align-items:center;padding:8px 9px 8px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}.search:focus-within{border-color:var(--accent)}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);padding:10px 0}.search button,.primary{border:0;background:var(--accent);color:white;border-radius:9px;padding:11px 17px;font-weight:700}
+.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:16px}.stats b{color:var(--ink)}
+main{padding:18px 0 70px}.notice{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--soft);color:var(--muted);font-size:12px;margin:8px 0 25px}.notice b{color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 15px}.head h2{margin:0;font-size:20px;letter-spacing:-.5px}.head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}.cat{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:13px 6px;font-size:12px;font-weight:650}.cat:hover,.cat.active{border-color:var(--accent);background:var(--accentSoft)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 14px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;padding:7px 12px;font-size:12px}.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}.toolbar select{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:8px}
+.resultline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tile{position:relative;min-height:145px;border:1px solid var(--line);border-radius:13px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c7cbd0}.tile img{width:46px;height:46px;object-fit:contain}.tile .name{font-size:12px;font-weight:650;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile .meta{font-size:10px;color:var(--muted);margin-top:-7px}.heart{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#d05a70;font-size:18px}.empty{grid-column:1/-1;text-align:center;padding:50px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.load{text-align:center;padding:22px}.load button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:10px 18px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.backdrop{display:none;position:fixed;inset:0;background:#080b10aa;z-index:10;align-items:center;justify-content:center;padding:18px}.backdrop.open{display:flex}.modal{width:min(850px,100%);max-height:92vh;overflow:auto;background:var(--panel);border-radius:18px;box-shadow:0 25px 90px #0006}.modalhead{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line)}.modalhead h3{margin:0;font-size:17px}.modalbody{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:20px}.canvas{min-height:320px;border:1px solid var(--line);border-radius:13px;background:repeating-conic-gradient(var(--soft) 0% 25%,var(--panel) 0% 50%) 50%/22px 22px;display:grid;place-items:center;overflow:hidden}.canvas img{max-width:75%;max-height:250px}.editor h4{margin:0 0 15px}.control{margin-bottom:15px}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}.control input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:3px}.control input[type=range]{width:100%;accent-color:var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.primary{padding:10px 13px}.secondary{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:10px 13px}.license{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.5}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202428;color:white;padding:10px 15px;border-radius:9px;z-index:30;transition:.2s;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.categories{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr)}}@media(max-width:650px){.wrap{padding:0 15px}.navlinks{display:none}.hero{padding:42px 0 25px}h1{letter-spacing:-1.7px}.hero p{font-size:14px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.tile{min-height:130px}.modalbody{grid-template-columns:1fr}.canvas{min-height:230px}.toolbar select{margin-left:0}.head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="mark">✳</span>vectorly</a><nav class="navlinks"><a href="#explore">Explore</a><a href="#categories">Categories</a><a href="#about">About</a></nav><div class="right"><button class="btn" id="favBtn">♡ Favorites</button><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button></div></div></header>
+<section class="hero wrap"><span class="eyebrow"><i class="dot"></i> Open-source icon discovery</span><h1>Find the perfect icon.<br><span class="accent">Make it yours.</span></h1><p>Search hundreds of thousands of open-source icons from independent icon projects. Customize and export the SVGs you need.</p><div class="search"><span>⌕</span><input id="query" placeholder="Search home, education, medical, cloud…" autocomplete="off"><button id="searchBtn">Search</button></div><div class="stats"><span><b>300,000+</b> open icons in upstream ecosystem</span><span><b>200+</b> icon collections</span><span>SVG · PNG · Free search</span></div></section>
+<main class="wrap" id="explore">
+<div class="notice"><b>About the library:</b> Vectorly searches the public Iconify open-source icon catalogue live. Icon artwork is fetched on demand rather than copying hundreds of thousands of files into this small website package. Each collection retains its original license; check the source license before redistribution or commercial use.</div>
+<div class="head" id="categories"><div><h2>Explore by topic</h2><p>Choose a topic to search the wider icon catalogue.</p></div></div>
+<div class="categories" id="cats">
+<button class="cat" data-q="home">⌂<br>Home</button><button class="cat" data-q="business">▣<br>Business</button><button class="cat" data-q="technology">⌘<br>Technology</button><button class="cat" data-q="education">▤<br>Education</button><button class="cat" data-q="health medical">♡<br>Healthcare</button><button class="cat" data-q="nature leaf">❋<br>Nature</button><button class="cat" data-q="transport car">▰<br>Transport</button><button class="cat" data-q="food">◉<br>Food</button>
+</div>
+<div class="head"><div><h2 id="sectionTitle">Popular icon searches</h2><p>Search results are loaded from the open icon catalogue.</p></div></div>
+<div class="toolbar"><button class="chip active" data-limit="48">48 results</button><button class="chip" data-limit="96">96 results</button><button class="chip" id="favoritesOnly">Favorites</button><select id="sort"><option value="relevance">Relevance</option><option value="az">Name A–Z</option></select></div>
+<div class="resultline"><span id="resultCount">Loading icon catalogue…</span><span id="pageInfo"></span></div>
+<div class="grid" id="grid"><div class="empty">Preparing icon catalogue…</div></div>
+<div class="load"><button id="moreBtn" hidden>Load more icons</button></div>
+</main>
+<footer id="about"><div class="wrap foot"><span>Vectorly — an independent open-source icon discovery interface.</span><span>Icons remain the property of their original authors and are subject to their respective licenses.</span></div></footer>
+<div class="backdrop" id="backdrop"><div class="modal"><div class="modalhead"><div><h3 id="modalTitle">Icon editor</h3><div id="modalMeta" class="license"></div></div><button class="btn" id="close">✕</button></div><div class="modalbody"><div class="canvas" id="canvas"><img id="largePreview" alt="Selected SVG icon"></div><div class="editor"><h4>Customize icon</h4><div class="control"><label>Icon color <span id="colorLabel">#20252b</span></label><input type="color" id="color" value="#20252b"></div><div class="control"><label>Size <span id="sizeLabel">220 px</span></label><input type="range" id="size" min="24" max="512" value="220"></div><div class="control"><label>Rotation <span id="rotationLabel">0°</span></label><input type="range" id="rotation" min="0" max="360" value="0"></div><div class="actions"><button class="primary" id="downloadSvg">Download SVG</button><button class="secondary" id="downloadPng">Download PNG</button><button class="secondary" id="copy">Copy SVG</button></div><div class="license" id="licenseNote">Always review the original collection license before reuse.</div></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const API='https://api.iconify.design';
+const $=s=>document.querySelector(s);
+let query='',page=0,limit=48,total=0,icons=[],selected=null,selectedSvg='',favorites=JSON.parse(localStorage.getItem('vectorly-favs')||'[]'),onlyFav=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1900)}
+function iconUrl(id,color='#20252b'){let [prefix,name]=id.split(':');return `${API}/${encodeURIComponent(prefix)}/${encodeURIComponent(name)}.svg?color=${encodeURIComponent(color)}`}
+function saveFav(){localStorage.setItem('vectorly-favs',JSON.stringify(favorites))}
+function render(){
+ const list=onlyFav?icons.filter(x=>favorites.includes(x.id)):icons;
+ $('#grid').innerHTML=list.length?list.map(x=>`<article class="tile" data-id="${esc(x.id)}"><button class="heart" data-fav="${esc(x.id)}" title="Favorite">${favorites.includes(x.id)?'♥':'♡'}</button><img loading="lazy" src="${iconUrl(x.id)}" alt=""><div class="name">${esc(x.name||x.id.split(':')[1])}</div><div class="meta">${esc(x.id.split(':')[0])} · SVG</div></article>`).join(''):`<div class="empty">${onlyFav?'No favorites saved in this result set.':'No icons found. Try another keyword.'}</div>`;
+ $('#resultCount').textContent=onlyFav?`${list.length} favorite results`:`${total.toLocaleString()} matching icons · showing ${icons.length}`;
+ $('#pageInfo').textContent=icons.length?`Page ${page+1}`:'';
+ $('#moreBtn').hidden=onlyFav||icons.length>=total||icons.length===0;
+ document.querySelectorAll('.tile').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-fav]'))return;openIcon(el.dataset.id)});
+ document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();let id=b.dataset.fav;favorites=favorites.includes(id)?favorites.filter(v=>v!==id):[...favorites,id];saveFav();render()});
+}
+async function search(q,append=false){
+ query=q.trim();if(!query){query='home';$('#query').value='home'}
+ if(!append){page=0;icons=[];onlyFav=false}
+ $('#sectionTitle').textContent=`Results for “${query}”`;$('#grid').innerHTML='<div class="empty">Searching the open icon catalogue…</div>';$('#resultCount').textContent='Searching…';
+ try{
+  const url=`${API}/search?query=${encodeURIComponent(query)}&limit=${limit}&start=${page*limit}`;
+  const r=await fetch(url);if(!r.ok)throw new Error(`Icon API returned ${r.status}`);
+  const data=await r.json();const ids=data.icons||[];total=data.total||ids.length;
+  const found=ids.map(id=>({id,name:id.split(':').slice(1).join(':').replace(/[-_]/g,' ')}));
+  icons=append?[...icons,...found]:found;render();
+ }catch(err){$('#grid').innerHTML=`<div class="empty">Could not reach the icon catalogue. Check your internet connection and try again.<br><small>${esc(err.message)}</small></div>`;$('#resultCount').textContent='Catalogue unavailable';$('#moreBtn').hidden=true}
+}
+async function openIcon(id){
+ selected=id;$('#modalTitle').textContent=id;$('#modalMeta').textContent=`Collection: ${id.split(':')[0]} · Open-source icon · License varies by collection`;
+ $('#color').value='#20252b';$('#size').value=220;$('#rotation').value=0;$('#backdrop').classList.add('open');
+ try{let r=await fetch(iconUrl(id,'#20252b'));if(!r.ok)throw new Error('Could not load SVG');selectedSvg=await r.text();updateEditor()}
+ catch(e){toast('Unable to load this icon right now')}
+}
+function updateEditor(){
+ if(!selectedSvg)return;let color=$('#color').value,size=+$('#size').value,rot=+$('#rotation').value;
+ $('#colorLabel').textContent=color;$('#sizeLabel').textContent=size+' px';$('#rotationLabel').textContent=rot+'°';
+ let svg=selectedSvg.replace(/currentColor/g,color).replace(/(fill|stroke)="(?!none|url\()#[0-9a-fA-F]{3,8}"/g,`$1="${color}"`).replace('<svg ','<svg style="transform:rotate('+rot+'deg)" ');
+ $('#largePreview').src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ $('#largePreview').style.width=Math.min(size,260)+'px';$('#largePreview').style.height=Math.min(size,260)+'px';
+ window.currentExport=svg;
+}
+function download(name,blob){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('#searchBtn').onclick=()=>search($('#query').value);$('#query').addEventListener('keydown',e=>{if(e.key==='Enter')search($('#query').value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let q=b.dataset.q;$('#query').value=q;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));search(q)});
+document.querySelectorAll('[data-limit]').forEach(b=>b.onclick=()=>{limit=+b.dataset.limit;document.querySelectorAll('[data-limit]').forEach(x=>x.classList.toggle('active',x===b));search($('#query').value||'home')});
+$('#moreBtn').onclick=()=>{page++;search(query,true)};
+$('#sort').onchange=()=>{if($('#sort').value==='az')icons.sort((a,b)=>a.name.localeCompare(b.name));render()};
+$('#favoritesOnly').onclick=()=>{onlyFav=!onlyFav;$('#favoritesOnly').classList.toggle('active',onlyFav);render()};
+$('#favBtn').onclick=()=>{onlyFav=!onlyFav;$('#favoritesOnly').classList.toggle('active',onlyFav);render();document.querySelector('#explore').scrollIntoView({behavior:'smooth'})};
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('vectorly-dark',document.body.classList.contains('dark')?'1':'0')};
+if(localStorage.getItem('vectorly-dark')==='1')document.body.classList.add('dark');
+['color','size','rotation'].forEach(id=>$('#'+id).addEventListener('input',updateEditor));
+$('#close').onclick=()=>$('#backdrop').classList.remove('open');$('#backdrop').onclick=e=>{if(e.target===$('#backdrop'))$('#backdrop').classList.remove('open')};
+$('#downloadSvg').onclick=()=>{if(window.currentExport)download(`${selected.replace(':','-')}.svg`,new Blob([window.currentExport],{type:'image/svg+xml'}))};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(window.currentExport||'');toast('SVG copied')}catch(e){toast('Clipboard access unavailable')}};
+$('#downloadPng').onclick=()=>{if(!window.currentExport)return;let blob=new Blob([window.currentExport],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{let c=document.createElement('canvas'),n=1024;c.width=c.height=n;let ctx=c.getContext('2d');ctx.clearRect(0,0,n,n);ctx.drawImage(img,0,0,n,n);c.toBlob(b=>download(`${selected.replace(':','-')}.png`,b),'image/png');URL.revokeObjectURL(url)};img.src=url};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#query').focus()}if(e.key==='Escape')$('#backdrop').classList.remove('open')});
+search('home');
+</script>
+</body></html>
